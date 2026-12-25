@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter};
-use tokio::io::{AsyncBufReadExt, BufReader};
+use tokio::io::{AsyncBufRead, AsyncBufReadExt, BufReader};
 use tokio::sync::{oneshot, Semaphore};
 
 use crate::tools::{self, Tools};
@@ -255,22 +255,23 @@ async fn execute(
         .take()
         .ok_or_else(|| Failure::plain("No error output from yt-dlp".to_string()))?;
     let stderr_task = tokio::spawn(async move {
+        let mut reader = BufReader::new(stderr);
+        let mut buf = Vec::new();
         let mut text = String::new();
-        let mut lines = BufReader::new(stderr).lines();
-        while let Ok(Some(line)) = lines.next_line().await {
+        while let Ok(Some(line)) = next_line_lossy(&mut reader, &mut buf).await {
             text.push_str(&line);
             text.push('\n');
         }
         text
     });
 
-    let mut lines = BufReader::new(stdout).lines();
+    let mut reader = BufReader::new(stdout);
+    let mut buf = Vec::new();
     let mut stage: Option<&'static str> = None;
     let mut streams = 0u32;
     let mut last_path: Option<String> = None;
     let mut already = false;
-    while let Some(line) = lines
-        .next_line()
+    while let Some(line) = next_line_lossy(&mut reader, &mut buf)
         .await
         .map_err(|e| Failure::plain(e.to_string()))?
     {
@@ -346,6 +347,20 @@ fn read_final_path(path: &Path) -> Option<String> {
         .map(String::from)
 }
 
+async fn next_line_lossy<R: AsyncBufRead + Unpin>(
+    reader: &mut R,
+    buf: &mut Vec<u8>,
+) -> std::io::Result<Option<String>> {
+    buf.clear();
+    if reader.read_until(b'\n', buf).await? == 0 {
+        return Ok(None);
+    }
+    let text = String::from_utf8_lossy(buf);
+    Ok(Some(
+        text.trim_end_matches(|c| c == '\r' || c == '\n').to_string(),
+    ))
+}
+
 fn last_lines(text: &str, count: usize) -> String {
     let lines: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
     lines[lines.len().saturating_sub(count)..].join("\n")
@@ -362,6 +377,28 @@ mod tests {
         std::fs::write(&path, format!("{name}\n")).unwrap();
         assert_eq!(read_final_path(&path).as_deref(), Some(name));
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[tokio::test]
+    async fn decodes_non_utf8_output_without_failing() {
+        let bytes: &[u8] =
+            b"[download] Destination: D:\\out - D\xe9claration.mp4\r\n[download] 50.0% of 1.00MiB\n";
+        let mut reader = BufReader::new(bytes);
+        let mut buf = Vec::new();
+        let first = next_line_lossy(&mut reader, &mut buf).await.unwrap().unwrap();
+        assert!(first.contains("D\u{fffd}claration"));
+        let second = next_line_lossy(&mut reader, &mut buf).await.unwrap().unwrap();
+        assert_eq!(second, "[download] 50.0% of 1.00MiB");
+        assert!(next_line_lossy(&mut reader, &mut buf).await.unwrap().is_none());
+    }
+
+    #[tokio::test]
+    async fn decodes_utf8_output_unchanged() {
+        let line = "[download] Destination: D:\\المجلد\\فيديو.mp4\n";
+        let mut reader = BufReader::new(line.as_bytes());
+        let mut buf = Vec::new();
+        let got = next_line_lossy(&mut reader, &mut buf).await.unwrap().unwrap();
+        assert_eq!(got, "[download] Destination: D:\\المجلد\\فيديو.mp4");
     }
 }
 

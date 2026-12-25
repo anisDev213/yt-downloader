@@ -6,6 +6,8 @@ pub fn build(opts: &Options, url: &str, index: Option<u32>, ffmpeg: &Path) -> Ve
     let mut args: Vec<String> = vec![
         "--newline".into(),
         "--no-playlist".into(),
+        "--encoding".into(),
+        "utf-8".into(),
         "--retries".into(),
         "10".into(),
         "--fragment-retries".into(),
@@ -94,6 +96,12 @@ mod tests {
         assert!(args.iter().any(|a| a.contains("003 - ")));
         assert!(args.contains(&"--download-archive".to_string()));
         assert!(args.contains(&"bv*[height<=720]+ba/b[height<=720]".to_string()));
+    }
+
+    #[test]
+    fn forces_utf8_output_for_non_ascii_titles() {
+        let args = build(&options("mp4", "best", true), "https://youtu.be/x", None, Path::new("ffmpeg"));
+        assert!(args.windows(2).any(|w| w[0] == "--encoding" && w[1] == "utf-8"));
     }
 
     #[test]
