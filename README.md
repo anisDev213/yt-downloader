@@ -23,7 +23,7 @@
 - **Real quality choices:** options come from the video's actual formats, including frame rate (for example "1080p, 60 fps") and an estimated size when known.
 - **Playlist tools:** pick which videos to download, see the estimated total size, collapse the list, and skip files already downloaded on later runs.
 - **Live progress and filters:** stage, percent, size, speed and time left; filters for All, Active, Done and Failed.
-- **History across restarts:** finished downloads are kept with Open and Show in folder. Retry failed ones, or remove records of files that were moved or deleted. The app never deletes your files.
+- **History across restarts:** finished downloads are kept with Open and Show in folder. Retry failed ones, or remove any record from the list, including records of files that were moved or deleted. The app never deletes your files.
 - **Two themes:** dark charcoal with crimson accents (default), plus a light theme, via the switch in the header.
 
 ## Install

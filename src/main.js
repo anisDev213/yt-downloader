@@ -501,7 +501,7 @@ function paintRow(entry) {
   row.open.hidden = job.status !== "done" || !job.path || entry.missing;
   row.reveal.hidden = job.status !== "done" || !job.path || entry.missing;
   row.retry.hidden = job.status !== "failed" || !entry.item;
-  row.remove.hidden = !finished || entry.historyId == null || (job.status === "done" && !entry.missing);
+  row.remove.hidden = !finished || entry.historyId == null;
   updateQueue();
 }
 
