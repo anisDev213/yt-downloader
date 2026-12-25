@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "YT Downloader",
+  "version": "0.1.0",
+  "identifier": "com.anis.ytdownloader",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "YT Downloader",
+        "width": 960,
+        "height": 760,
+        "minWidth": 720,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "resources": {
+      "tools/yt-dlp.exe": "yt-dlp.exe",
+      "tools/ffmpeg.exe": "ffmpeg.exe",
+      "tools/deno.exe": "deno.exe"
+    }
+  }
+}

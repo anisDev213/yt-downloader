@@ -1,0 +1,60 @@
+/*
+ * Theme tokens. Every colour in the app comes from here.
+ * Dark Charcoal + Crimson is the default. [data-theme="light"] overrides it.
+ */
+
+:root {
+  --bg: #0f1115;
+  --surface: #181b22;
+  --surface-2: #20242d;
+  --border: #282c37;
+  --text: #f3f4f6;
+  --text-2: #9ca3af;
+  --accent: #d91e2a;
+  --accent-hover: #f0323e;
+  --accent-pressed: #8c0f1a;
+  --accent-text: #ffffff;
+  --accent-hover-text: #0f1115;
+  --accent-soft: rgba(217, 30, 42, 0.16);
+  --accent-gradient: linear-gradient(180deg, #e62430 0%, #b81420 100%);
+  --accent-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --focus: #d91e2a;
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --track: #282c37;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-2: #6b7280;
+  --accent: #c41422;
+  --accent-hover: #a60f1b;
+  --accent-pressed: #8c0f1a;
+  --accent-text: #ffffff;
+  --accent-hover-text: #ffffff;
+  --accent-soft: rgba(196, 20, 34, 0.1);
+  --accent-gradient: linear-gradient(180deg, #d21e2c 0%, #ad1320 100%);
+  --accent-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --focus: #c41422;
+  --success: #15803d;
+  --success-soft: #e8f7ee;
+  --warn: #b45309;
+  --warn-soft: #fff7e6;
+  --danger: #b42318;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --track: #e5e7eb;
+  --shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+  color-scheme: light;
+}

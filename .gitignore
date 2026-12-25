@@ -1,0 +1,7 @@
+﻿node_modules/
+target/
+src-tauri/gen/
+src-tauri/tools/
+.agents/
+skills-lock.json
+*.log

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Downloader</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <img class="app-logo" src="assets/logo.png" alt="YT Downloader logo" />
+      <div>
+        <h1>YT Downloader</h1>
+        <p class="muted">Save videos and playlists to your computer</p>
+      </div>
+      <button id="theme-toggle" aria-label="Switch to light theme" title="Switch theme"></button>
+    </header>
+
+    <div id="tool-banner" class="banner" role="alert" hidden></div>
+
+    <section class="card" aria-labelledby="link-label">
+      <label id="link-label" for="url">Video or playlist link</label>
+      <div class="row">
+        <input id="url" type="text" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false" />
+        <button id="fetch" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Fetch</button>
+      </div>
+      <p id="link-msg" class="msg" role="status" hidden></p>
+    </section>
+
+    <section class="card" id="details" aria-label="Download options" hidden>
+      <div class="preview">
+        <img id="thumb" alt="" hidden />
+        <div class="meta">
+          <h2 id="title"></h2>
+          <p id="channel" class="muted" hidden></p>
+          <p id="summary" class="chip" hidden></p>
+          <p id="size-line" class="muted size-line" hidden></p>
+        </div>
+      </div>
+
+      <div id="playlist-tools" class="row between" hidden>
+        <div class="row">
+          <label class="inline"><input id="select-all" type="checkbox" checked /> Select all</label>
+          <span id="selected-count" class="muted"></span>
+        </div>
+        <button id="items-toggle" class="small" aria-expanded="true" aria-controls="items">Hide list</button>
+      </div>
+      <ul id="items" class="list" aria-label="Playlist videos" hidden></ul>
+
+      <div class="grid">
+        <label>Format
+          <select id="format">
+            <option value="mp4">Video (MP4)</option>
+            <option value="mp3">Audio only (MP3)</option>
+          </select>
+        </label>
+        <label>Quality
+          <select id="quality"></select>
+        </label>
+      </div>
+
+      <label for="dest">Save to</label>
+      <div class="row">
+        <input id="dest" type="text" readonly />
+        <button id="browse"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Browse</button>
+      </div>
+
+      <div class="row between footer-row">
+        <label class="inline" id="skip-row" hidden><input id="skip" type="checkbox" checked /> Skip files already downloaded</label>
+        <button id="download" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download</button>
+      </div>
+    </section>
+
+    <section class="card" id="queue-card" aria-labelledby="queue-title" hidden>
+      <div class="row between">
+        <h2 id="queue-title">Downloads</h2>
+        <button id="cancel-all" class="small" hidden>Cancel all</button>
+      </div>
+      <div id="queue-filter" class="segmented" role="group" aria-label="Filter downloads">
+        <button type="button" class="seg" data-filter="all" aria-pressed="true">All <span class="count" data-count="all">0</span></button>
+        <button type="button" class="seg" data-filter="active" aria-pressed="false">Active <span class="count" data-count="active">0</span></button>
+        <button type="button" class="seg" data-filter="done" aria-pressed="false">Done <span class="count" data-count="done">0</span></button>
+        <button type="button" class="seg" data-filter="failed" aria-pressed="false">Failed <span class="count" data-count="failed">0</span></button>
+      </div>
+      <ul id="queue" class="list" aria-live="polite"></ul>
+      <p id="queue-empty" class="muted empty" hidden>No downloads yet.</p>
+    </section>
+
+    <footer>
+      You are responsible for following YouTube's terms and copyright law.
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
